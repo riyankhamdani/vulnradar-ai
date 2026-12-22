@@ -31,6 +31,33 @@ st.markdown(
         background-color: #0f131a;
         border-right: 1px solid #1f2633;
     }
+    /* Fix Sidebar text & input colors */
+    section[data-testid="stSidebar"] * {
+        color: #e6edf3 !important;
+    }
+    section[data-testid="stSidebar"] label,
+    section[data-testid="stSidebar"] p,
+    section[data-testid="stSidebar"] h3 {
+        color: #e6edf3 !important;
+    }
+    section[data-testid="stSidebar"] input {
+        background-color: #161b22 !important;
+        color: #f0f6fc !important;
+        border: 1px solid #30363d !important;
+        border-radius: 6px !important;
+    }
+    section[data-testid="stSidebar"] input::placeholder {
+        color: #8b949e !important;
+    }
+    section[data-testid="stSidebar"] hr {
+        border-color: #1f2633 !important;
+    }
+    /* Fix inline code badge (requirements.txt) */
+    code {
+        background-color: #161b22 !important;
+        color: #79c0ff !important;
+        border: 1px solid #30363d !important;
+    }
     .block-container {
         padding-top: 2rem;
         padding-bottom: 2rem;
@@ -152,6 +179,7 @@ st.markdown(
         color: #79c0ff;
         overflow-x: auto;
     }
+    /* Fix white outline on textarea */
     .stTextArea textarea {
         font-family: 'JetBrains Mono', monospace !important;
         font-size: 0.82rem !important;
@@ -159,6 +187,12 @@ st.markdown(
         color: #e6edf3 !important;
         border: 1px solid #1f2633 !important;
         border-radius: 8px !important;
+        outline: none !important;
+        box-shadow: none !important;
+    }
+    div[data-baseweb="textarea"] {
+        border: 1px solid #1f2633 !important;
+        background-color: #11161f !important;
     }
     div.stButton > button[kind="primary"] {
         background-color: #2f81f7;
