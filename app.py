@@ -322,7 +322,7 @@ Return ONLY valid JSON as a list of objects (no markdown fences). Each object mu
 - "action_command": exact upgrade/mitigation command or "None" if Not Affected
 """
     response = client.models.generate_content(
-        model="gemini-2.5-flash",
+        model="gemini-3.5-flash-lite",
         contents=prompt,
     )
     text = response.text.strip()
