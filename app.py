@@ -40,14 +40,32 @@ st.markdown(
     section[data-testid="stSidebar"] h3 {
         color: #e6edf3 !important;
     }
-    section[data-testid="stSidebar"] input {
+    section[data-testid="stSidebar"] div[data-baseweb="input"] {
         background-color: #161b22 !important;
-        color: #f0f6fc !important;
         border: 1px solid #30363d !important;
         border-radius: 6px !important;
     }
+    section[data-testid="stSidebar"] input {
+        background-color: transparent !important;
+        color: #f0f6fc !important;
+        border: none !important;
+    }
     section[data-testid="stSidebar"] input::placeholder {
         color: #8b949e !important;
+    }
+    /* Fix white background on password eye-toggle button */
+    section[data-testid="stSidebar"] button[aria-label*="password"],
+    section[data-testid="stSidebar"] div[data-baseweb="input"] button {
+        background-color: #161b22 !important;
+        color: #8b949e !important;
+        border: none !important;
+    }
+    section[data-testid="stSidebar"] div[data-baseweb="input"] button:hover {
+        background-color: #1f2633 !important;
+        color: #f0f6fc !important;
+    }
+    section[data-testid="stSidebar"] div[data-baseweb="input"] button svg {
+        fill: #8b949e !important;
     }
     section[data-testid="stSidebar"] hr {
         border-color: #1f2633 !important;
@@ -205,9 +223,17 @@ st.markdown(
     div.stButton > button[kind="primary"]:hover {
         background-color: #388bfd;
     }
+    /* Keep sidebar toggle button visible while keeping top bar clean */
     #MainMenu {visibility: hidden;}
     footer {visibility: hidden;}
-    header {visibility: hidden;}
+    header[data-testid="stHeader"] {
+        background: transparent !important;
+    }
+    [data-testid="collapsedControl"],
+    button[data-testid="stSidebarCollapseButton"] {
+        color: #e6edf3 !important;
+        visibility: visible !important;
+    }
     </style>
     """,
     unsafe_allow_html=True,
