@@ -31,27 +31,31 @@ st.markdown(
         background-color: #0f131a;
         border-right: 1px solid #1f2633;
     }
-    /* Fix Sidebar text & input colors */
-    section[data-testid="stSidebar"] * {
-        color: #e6edf3 !important;
-    }
+    /* Sidebar text colors */
     section[data-testid="stSidebar"] label,
     section[data-testid="stSidebar"] p,
-    section[data-testid="stSidebar"] h3 {
+    section[data-testid="stSidebar"] h3,
+    section[data-testid="stSidebar"] span {
         color: #e6edf3 !important;
     }
-    section[data-testid="stSidebar"] div[data-baseweb="input"] {
+    /* Full dark mode for sidebar inputs (including BaseWeb wrappers) */
+    section[data-testid="stSidebar"] div[data-baseweb="base-input"],
+    section[data-testid="stSidebar"] div[data-baseweb="input"],
+    section[data-testid="stSidebar"] input {
         background-color: #161b22 !important;
+        color: #f0f6fc !important;
+        -webkit-text-fill-color: #f0f6fc !important;
+    }
+    section[data-testid="stSidebar"] div[data-baseweb="input"] {
         border: 1px solid #30363d !important;
         border-radius: 6px !important;
     }
     section[data-testid="stSidebar"] input {
-        background-color: transparent !important;
-        color: #f0f6fc !important;
         border: none !important;
     }
     section[data-testid="stSidebar"] input::placeholder {
         color: #8b949e !important;
+        -webkit-text-fill-color: #8b949e !important;
     }
     /* Fix white background on password eye-toggle button */
     section[data-testid="stSidebar"] button[aria-label*="password"],
@@ -70,7 +74,7 @@ st.markdown(
     section[data-testid="stSidebar"] hr {
         border-color: #1f2633 !important;
     }
-    /* Fix inline code badge (requirements.txt) */
+    /* Inline code badge (requirements.txt) */
     code {
         background-color: #161b22 !important;
         color: #79c0ff !important;
